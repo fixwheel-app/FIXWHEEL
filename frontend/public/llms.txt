@@ -1,0 +1,38 @@
+# FixWheel
+
+> FixWheel provides doorstep repair and maintenance for motorcycles, scooters, and electric scooters across Delhi NCR, India. Customers can book a mechanic to visit their home or workplace through the FixWheel website or the FixWheel Android app.
+
+FixWheel serves Delhi, Gurgaon (Gurugram), Noida, Faridabad, and Ghaziabad. Check the homepage using your PIN code for local availability and use the relevant service page for current pricing.
+
+## Booking and support
+
+- [FixWheel homepage](https://www.fixwheel.app/): Overview of vehicle types, services, and the PIN code availability checker.
+- [Book a service](https://www.fixwheel.app/book): Start a doorstep service booking.
+- [FixWheel Android app on Google Play](https://play.google.com/store/apps/details?id=com.fixwheel.customer): Download the app to book doorstep service.
+- [How to book](https://www.fixwheel.app/how-to-book): Walkthrough of the booking process.
+- [Frequently asked questions](https://www.fixwheel.app/faq): Answers about booking and service.
+- [Contact FixWheel](https://www.fixwheel.app/contact): Customer contact options.
+
+## Repair and maintenance services
+
+- [All services](https://www.fixwheel.app/services): Browse available two-wheeler repairs and maintenance.
+- [Basic service](https://www.fixwheel.app/services/basic-service): Routine two-wheeler servicing.
+- [Engine repair](https://www.fixwheel.app/services/engine-repair): Engine repair service details.
+- [Jump start](https://www.fixwheel.app/services/jump-start): Help with a two-wheeler that needs a jump start.
+- [Battery replacement](https://www.fixwheel.app/services/battery-replacement): Two-wheeler battery replacement service.
+- [Puncture repair](https://www.fixwheel.app/services/puncture): Two-wheeler puncture service.
+
+## Service areas
+
+- [Delhi](https://www.fixwheel.app/delhi/services): Services in Delhi.
+- [Gurgaon (Gurugram)](https://www.fixwheel.app/gurgaon/services): Services in Gurgaon.
+- [Noida](https://www.fixwheel.app/noida/services): Services in Noida.
+- [Faridabad](https://www.fixwheel.app/faridabad/services): Services in Faridabad.
+- [Ghaziabad](https://www.fixwheel.app/ghaziabad/services): Services in Ghaziabad.
+
+## Optional
+
+- [Maintenance guides](https://www.fixwheel.app/blog): Articles on motorcycle and electric scooter care.
+- [About FixWheel](https://www.fixwheel.app/about): Company and service background.
+- [Become a partner](https://www.fixwheel.app/partner): Information for prospective partners.
+- [Privacy policy](https://www.fixwheel.app/privacy-policy): How FixWheel handles personal information.
