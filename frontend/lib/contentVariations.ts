@@ -25,7 +25,7 @@ export function getIntroParagraph(localityName: string, cityName: string): strin
     `Need a scooty mechanic at home in ${localityName}? FixWheel offers doorstep bike and scooter repair from 8 AM to 10 PM, with 24/7 emergency roadside assistance for breakdowns. Verified mechanics, transparent pricing, no hidden charges.`,
     `Looking for a bike mechanic near me open now in ${localityName}? FixWheel operates 7 days a week including evenings and emergencies. Get scooter repair at home, bike servicing, or roadside assistance in ${localityName} — mechanics dispatched in under ${cityName === "Gurgaon" ? "45 minutes" : "45 minutes"}.`
   ];
-  return selectVariation(localityName, variations);
+  return selectVariation(`${cityName}:${localityName}`, variations);
 }
 
 
@@ -75,17 +75,17 @@ export function getWhyChooseCards(localityName: string): { title: string; desc: 
   ];
 }
 
-export function getHowItWorksTitle(localityName: string): string {
+export function getHowItWorksTitle(localityName: string, cityName?: string): string {
   const variations = [
     `How Our Doorstep Service Works in ${localityName}`,
     `4 Easy Steps to Get Your Bike Serviced in ${localityName}`,
     `Your Step-by-Step Doorstep Repair Guide in ${localityName}`,
     `Booking to Fixed: Simple Process in ${localityName}`
   ];
-  return selectVariation(localityName, variations);
+  return selectVariation(`${cityName || ""}:${localityName}`, variations);
 }
 
-export function getHowItWorksSteps(localityName: string): string[] {
+export function getHowItWorksSteps(localityName: string, cityName?: string): string[] {
   const variationsSet = [
     [
       "Choose your repair or servicing package and pick your preferred time slot online.",
@@ -106,17 +106,17 @@ export function getHowItWorksSteps(localityName: string): string[] {
       "Complete the transaction only after you are fully satisfied with the doorstep work."
     ]
   ];
-  return selectVariation(localityName, variationsSet);
+  return selectVariation(`${cityName || ""}:${localityName}`, variationsSet);
 }
 
-export function getCoverageTitle(localityName: string): string {
+export function getCoverageTitle(localityName: string, cityName?: string): string {
   const variations = [
     `FixWheel Coverage in ${localityName}`,
     `Serving All Streets & Localities in ${localityName}`,
     `Our Detailed Reach Across ${localityName}`,
     `Street-Level Service Throughout ${localityName}`
   ];
-  return selectVariation(localityName, variations);
+  return selectVariation(`${cityName || ""}:${localityName}`, variations);
 }
 
 export function getFinalCTAText(localityName: string, cityName?: string): { h2: string; p: string } {
@@ -135,5 +135,5 @@ export function getFinalCTAText(localityName: string, cityName?: string): { h2: 
       p: `Schedule a diagnostic check, engine oil change, or brake repair with ${cityLabel}'s best doorstep service. Safe, clean, and trusted.`
     }
   ];
-  return selectVariation(localityName, variations);
+  return selectVariation(`${cityName || ""}:${localityName}`, variations);
 }

@@ -16,6 +16,7 @@ import HowSectionActions from '@/components/HowSectionActions';
 import { GooglePlayIcon } from '@/components/GooglePlayIcon';
 import { submitQuery } from '@/lib/api';
 import { getPublicStatsForCity, DEFAULT_PUBLIC_STATS, PublicStatRecord } from '@/lib/publicStats';
+import { getServiceImageUrl } from '@/lib/serviceImages';
 
 export default function Home() {
   const [stats, setStats] = useState<PublicStatRecord>(DEFAULT_PUBLIC_STATS.global);
@@ -358,8 +359,14 @@ export default function Home() {
             {homeServices.map((service) => (
               <Link key={service.priceId} href={service.href} className="group flex min-h-[154px] flex-col rounded-xl border border-gray-200 bg-white p-5 transition-colors hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent md:p-6">
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#17191d] p-1.5">
-                    <Image src="/logo.png" alt="FixWheel" width={48} height={48} className="h-full w-full object-contain" />
+                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-[#17191d]">
+                    <Image
+                      src={getServiceImageUrl(service.priceId)}
+                      alt={`${service.name} service`}
+                      fill
+                      sizes="48px"
+                      className="object-cover"
+                    />
                   </div>
                   <h3 className="min-w-0 text-lg font-black leading-tight text-[#111820]">{service.name}</h3>
                 </div>

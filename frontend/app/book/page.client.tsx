@@ -4,12 +4,14 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, ChevronDown, Clock } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 import { NON_ELECTRIC_SERVICES, ELECTRIC_SERVICES, CCRANGES, CCRange } from '@/lib/constants';
 import { BIKE_DATA } from '@/lib/bikes';
 import { getRecommendedCcRange } from '@/lib/vehicleCcRanges';
 import { cn } from '@/lib/utils';
 import { PackageType } from '@/types';
 import { GooglePlayIcon } from '@/components/GooglePlayIcon';
+import { getServiceImageUrl } from '@/lib/serviceImages';
 
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.fixwheel.customer&hl=en_IN';
 const OTHER_MODEL_OPTION = 'Other Model';
@@ -419,11 +421,14 @@ export default function BookClient() {
                   <article key={srv.id} className="overflow-hidden rounded-2xl bg-white text-black shadow-[0_18px_50px_rgba(0,0,0,0.28)]">
                     <div className="grid gap-5 p-5 sm:p-6 md:grid-cols-[5.5rem_minmax(0,1fr)_12rem] md:items-center md:gap-6 md:p-7">
                       <div className="flex items-start gap-4 md:block">
-                        <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl bg-[#f5f5f5] p-2 text-center md:h-[5.5rem] md:w-[5.5rem]">
-                          <img src="/logo.png" alt="" className="mb-1 h-8 w-8 object-contain md:h-10 md:w-10" />
-                          <span className="text-[9px] font-black uppercase leading-none tracking-tight text-black md:text-[10px]">
-                            <span className="text-accent">Fix</span>Wheel
-                          </span>
+                        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[#f5f5f5] md:h-[5.5rem] md:w-[5.5rem]">
+                          <Image
+                            src={getServiceImageUrl(srv.pricingId)}
+                            alt={`${'displayName' in srv && srv.displayName ? srv.displayName : srv.name} service`}
+                            fill
+                            sizes="(min-width: 768px) 88px, 64px"
+                            className="object-cover"
+                          />
                         </div>
                         <div className="min-w-0 md:hidden">
                           <h2 className="text-xl font-black uppercase leading-tight tracking-wide">

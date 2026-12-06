@@ -14,7 +14,7 @@ import {
   isBrandCitySlug,
   renderBrandCity,
 } from "@/lib/brandCityRoutes";
-import { completePageMetadata } from "@/lib/seoMetadata";
+import { generateLocalityMetadata } from "@/lib/localitySeo";
 
 export async function generateStaticParams() {
   return [...Object.keys(LOCALITY_DB), ...BIKE_TYPE_SLUGS, ...BRAND_CITY_SLUGS].map((locality) => ({ locality }));
@@ -30,76 +30,11 @@ export async function generateMetadata({ params }: { params: { locality: string 
   const data = LOCALITY_DB[params.locality];
   if (!data) return {};
 
-  return completePageMetadata({
-    title: `Bike Mechanic Near Me in ${data.name}, Delhi – Doorstep Bike Repair | FixWheel`,
-    description: `Looking for a bike mechanic near me in ${data.name}, Delhi? FixWheel dispatches certified mechanics to your doorstep in ${data.eta} for oil change, brake repair, battery replacement & full service. Call +91-87459-45682. Starting ₹399.`,
-    keywords: [
-      `bike mechanic near me in ${data.name}`,
-      `bike mechanic near me in ${data.name} Delhi`,
-      `bike mechanic near me ${data.name}`,
-      `bike repair near me in ${data.name}`,
-      `bike repair near me ${data.name}`,
-      `two wheeler mechanic near me ${data.name}`,
-      `two wheeler mechanic near me in ${data.name} Delhi`,
-      `scooty repair near me ${data.name}`,
-      `doorstep bike repair near me ${data.name}`,
-      `doorstep bike service near me ${data.name}`,
-      `bike service at home in ${data.name} Delhi`,
-      `bike mechanic in ${data.name}`,
-      `two wheeler mechanic in ${data.name} Delhi`,
-      `doorstep bike repair ${data.name}`,
-      `sports bike service ${data.name}`,
-      `sports bike repair near me ${data.name}`,
-      `ev scooter repair near me ${data.name}`,
-      `electric scooter repair near me ${data.name}`,
-      `royal enfield repair near me ${data.name}`,
-      `motorcycle repair at home ${data.name}`,
-      `scooter mechanic ${data.name} Delhi`,
-      `scooty mechanic at home ${data.name}`,
-      `scooter repair at home ${data.name} Delhi`,
-      `bike service at home in ${data.name}`,
-      `engine oil change ${data.name}`,
-      `Activa 6G service ${data.name} Delhi`,
-      `Activa 125 repair near me ${data.name}`,
-      `Splendor Plus service ${data.name} Delhi`,
-      `Pulsar 150 repair near me ${data.name}`,
-      `Pulsar NS200 mechanic ${data.name}`,
-      `Jupiter 125 service ${data.name}`,
-      `Royal Enfield Classic 350 service near me ${data.name}`,
-      `Royal Enfield Hunter 350 repair ${data.name}`,
-      `Yamaha R15 V4 service ${data.name} Delhi`,
-      `Yamaha MT15 mechanic ${data.name}`,
-      `KTM Duke 200 service near me ${data.name}`,
-      `KTM Duke 390 repair ${data.name}`,
-      `Ather 450X EV service ${data.name}`,
-      `Ola S1 Pro repair near me ${data.name}`,
-      `TVS iQube EV repair ${data.name}`,
-      `Hero Xpulse 200 service ${data.name}`,
-      `Honda Shine 125 repair ${data.name}`,
-      `tyre puncture repair ${data.name}`,
-      `puncture repair near me ${data.name}`,
-      `battery replacement bike ${data.name}`,
-      `battery replacement bike near me ${data.name}`,
-      `brake repair bike ${data.name}`,
-      `24/7 emergency roadside bike assistance ${data.name}`,
-      `bike mechanic on call ${data.name}`,
-      `bike mechanic near me open now ${data.name}`,
-      `two wheeler mechanic in ${data.name} Delhi with phone number`,
-      "doorstep two wheeler service Delhi",
-      "mobile bike mechanic Delhi",
-      "two wheeler repair at home Delhi",
-      `home bike service ${data.name}`,
-      "bike mechanic near me Delhi"
-    ],
-    alternates: {
-      canonical: `https://www.fixwheel.app/delhi/${params.locality}`,
-    },
-    openGraph: {
-      type: "website",
-      title: `Bike Mechanic Near Me in ${data.name}, Delhi – Doorstep Bike Repair | FixWheel`,
-      description: `Looking for a bike mechanic near me in ${data.name}, Delhi? FixWheel dispatches certified mechanics to your doorstep in ${data.eta} for oil change, brake repair, battery replacement & full service. Call +91-87459-45682. Starting ₹399.`,
-      url: `https://www.fixwheel.app/delhi/${params.locality}`,
-    },
+  return generateLocalityMetadata({
+    citySlug: "delhi",
+    cityName: "Delhi",
+    localitySlug: params.locality,
+    data,
   });
 }
 

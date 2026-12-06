@@ -16,6 +16,11 @@ const nextConfig = {
         protocol: 'https',
         hostname: '**.google.com',
       },
+      {
+        protocol: 'https',
+        hostname: 'grvbunnfnqeyfafcaaaf.supabase.co',
+        pathname: '/storage/v1/object/public/service_image/**',
+      },
     ],
   },
   async redirects() {
