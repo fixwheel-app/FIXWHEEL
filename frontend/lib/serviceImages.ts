@@ -34,4 +34,3 @@ export function getServiceImageUrl(serviceId: ServicePriceId): string {
 
   return `${supabaseUrl}/storage/v1/object/public/${SUPABASE_SERVICE_IMAGE_BUCKET}/${asset.file}?v=${asset.version}`;
 }
-
