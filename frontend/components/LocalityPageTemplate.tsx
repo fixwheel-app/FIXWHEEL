@@ -53,7 +53,7 @@ export default function LocalityPageTemplate({ slug, citySlug, cityName, localit
   }, [citySlug, slug]);
 
   const data = localityDb[slug];
-  
+
   const [openFaqs, setOpenFaqs] = useState<Record<number, boolean>>({
     0: true, // First one open by default
   });
@@ -681,4 +681,3 @@ export default function LocalityPageTemplate({ slug, citySlug, cityName, localit
     </div>
   );
 }
-

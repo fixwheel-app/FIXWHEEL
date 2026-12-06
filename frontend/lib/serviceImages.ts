@@ -7,7 +7,6 @@ interface ServiceImageAsset {
   file: string;
   version: string;
 }
-
 const SERVICE_IMAGE_ASSETS: Record<ServicePriceId, ServiceImageAsset> = {
   "basic-service": { file: "general_service.png", version: "6b2ff690" },
   "service-engine-oil": { file: "engine_oil_img.png", version: "6dffe45b" },
