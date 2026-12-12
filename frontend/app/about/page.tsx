@@ -3,14 +3,14 @@ import AboutClient from './page.client';
 import { completePageMetadata } from '@/lib/seoMetadata';
 
 export const metadata: Metadata = completePageMetadata({
-  title: "About FixWheel — Doorstep Bike Repair in Delhi",
-  description: "FixWheel brings the garage to you. Verified doorstep mechanics, transparent pricing, and fast response times across Delhi.",
+  title: "About FixWheel | Our Story, Mission & Vision",
+  description: "Discover how FixWheel grew from a family-run garage founded in 1998 into a technology-driven repair and maintenance platform serving Delhi NCR.",
   alternates: {
     canonical: "https://www.fixwheel.app/about",
   },
   openGraph: {
-    title: "About FixWheel — Doorstep Bike Repair in Delhi",
-    description: "FixWheel brings the garage to you. Verified doorstep mechanics, transparent pricing, and fast response times across Delhi.",
+    title: "About FixWheel | Our Story, Mission & Vision",
+    description: "Discover how FixWheel grew from a family-run garage founded in 1998 into a technology-driven repair and maintenance platform serving Delhi NCR.",
     url: "https://www.fixwheel.app/about",
     siteName: "FixWheel",
     type: "website",

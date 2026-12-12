@@ -99,6 +99,7 @@ export const MAIN_SITEMAP_PAGES: readonly StaticSitemapPage[] = [
   { path: "/blog/monsoon-bike-care-tips", lastModified: MAIN_LAST_MODIFIED, changeFrequency: "monthly", priority: "0.6" },
   { path: "/blog/motorcycle-chain-maintenance-guide", lastModified: MAIN_LAST_MODIFIED, changeFrequency: "monthly", priority: "0.6" },
   { path: "/book", lastModified: MAIN_LAST_MODIFIED, changeFrequency: "monthly", priority: "0.5" },
+  { path: "/careers", lastModified: "2026-12-12T00:00:00+00:00", changeFrequency: "monthly", priority: "0.5" },
   { path: "/contact", lastModified: MAIN_LAST_MODIFIED, changeFrequency: "monthly", priority: "0.5" },
   { path: "/faq", lastModified: MAIN_LAST_MODIFIED, changeFrequency: "monthly", priority: "0.5" },
   { path: "/how-to-book", lastModified: "2026-11-05T00:00:00+00:00", changeFrequency: "monthly", priority: "0.7" },
