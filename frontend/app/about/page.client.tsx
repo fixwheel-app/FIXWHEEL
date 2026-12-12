@@ -32,19 +32,13 @@ const services = [
   ["Electric scooter service", "from ₹799"],
 ];
 
-const principles = [
-  { title: "Our vision", desc: "A future where no rider loses a day to a repair, and trusted doorstep service is the normal way to look after a two-wheeler across Delhi NCR and beyond." },
-  { title: "Our mission", desc: "To save riders' time with verified mechanics, clear pricing and fast service at their doorstep, and to be accountable for every job." },
-  { title: "Our values", desc: "We believe in clear pricing, so you know the cost before work starts and pay only when it is done. We earn trust by sending verified mechanics, respect your time with quick arrival, and take responsibility for every job." },
-];
-
 const cities = [
   ["Delhi", "/delhi"], ["Gurugram", "/gurgaon"], ["Noida", "/noida"],
   ["Ghaziabad", "/ghaziabad"], ["Faridabad", "/faridabad"],
 ];
 
 const team = [
-  { initials: "ZK", name: "Zakir Khan", role: "CEO", desc: "Leads FixWheel. His uncle has run a garage since 2002.", linkedin: "https://www.linkedin.com/in/zakir-khan-97964a245/" },
+  { initials: "ZK", name: "Zakir Khan", role: "CEO", desc: "Leads FixWheel and its mission to connect mechanical expertise with modern technology.", linkedin: "https://www.linkedin.com/in/zakir-khan-97964a245/" },
   { initials: "MB", name: "Md Bilal", role: "Lead marketing", desc: "Around six years in marketing, and also markets XUV Garage.", linkedin: "https://www.linkedin.com/in/md-bilal31/" },
   { initials: "AR", name: "Arzoo", role: "Lead sales", desc: "Previously with Ride n Repair." },
   { initials: "KR", name: "Krishna", role: "Web developer", desc: "Builds this website." },
@@ -97,18 +91,57 @@ export default function AboutClient() {
         </div>
       </section>
 
-      <section id="our-story" className="bg-gray-50 py-16 md:py-24">
-        <div className="container mx-auto px-4">
-          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-accent">Where it began</span>
-              <h2 className={`${sectionHeading} mt-2`}>Our story</h2>
+      <section id="our-story" className="overflow-hidden bg-[#f5f6f8]">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+          <div className="grid border-y border-slate-300 lg:grid-cols-[0.72fr_1.28fr]">
+            <header className="flex flex-col justify-between border-b border-slate-300 py-10 lg:min-h-[620px] lg:border-b-0 lg:border-r lg:py-14 lg:pr-12">
+              <div>
+                <p className="text-sm font-bold text-accent">Where it began</p>
+                <h2 className="mt-4 max-w-md text-5xl font-black leading-[0.9] tracking-[-0.035em] text-slate-950 sm:text-6xl md:text-7xl">
+                  Our story
+                </h2>
+              </div>
+              <div className="mt-16 lg:mt-0">
+                <strong className="block text-[clamp(5.5rem,13vw,10rem)] font-black leading-[0.72] tracking-[-0.04em] text-accent">1998</strong>
+                <p className="mt-6 max-w-xs text-lg font-bold leading-snug text-slate-900">A family-run garage built on honest service, skilled workmanship, and customer trust.</p>
+              </div>
+            </header>
+
+            <div className="py-10 lg:py-14 lg:pl-14">
+              <div className="max-w-3xl space-y-6 text-base leading-8 text-slate-600 md:text-lg">
+                <p>Our journey began in 1998 with a family-run garage built on three fundamental values: honest service, skilled workmanship, and customer trust. What started as a small local workshop laid the foundation for decades of hands-on experience in the automobile service industry.</p>
+                <p>Over the years, we witnessed the challenges customers faced — unexpected breakdowns, long waiting hours, inconvenient garage visits, and uncertain repair costs. We believed that the traditional repair and maintenance industry needed to evolve.</p>
+                <p>That&apos;s what inspired the creation of FixWheel — combining decades of mechanical expertise with modern technology to make professional repair and maintenance services more accessible, reliable, transparent, and convenient.</p>
+                <p className="text-xl font-black leading-snug text-slate-950 md:text-2xl">Our journey starts with two-wheelers, but our ambition goes far beyond them.</p>
+              </div>
+
+              <div className="mt-14 border-t border-slate-300 pt-10">
+                <h3 className="text-3xl font-black tracking-[-0.03em] text-slate-950 md:text-4xl">Our mission</h3>
+                <div className="mt-6 max-w-3xl space-y-5 text-base leading-8 text-slate-600 md:text-lg">
+                  <p>To revolutionize the repair and maintenance industry by building a technology-driven service ecosystem that connects customers with skilled professionals, wherever and whenever they need assistance.</p>
+                  <p>We aim to simplify the servicing experience, empower local mechanics, promote transparent pricing, and establish higher standards of service quality across the automotive and emerging mobility industries.</p>
+                  <p>From two-wheelers and four-wheelers to commercial vehicles, electric vehicles, automated machines, and robotics, our mission is to make expert repair and maintenance accessible to everyone.</p>
+                </div>
+              </div>
             </div>
-            <div className="space-y-6 text-base leading-relaxed text-gray-600 md:text-xl">
-              <p>Zakir Khan&apos;s uncle opened a garage in 2002, and it has been running ever since. Zakir, now FixWheel&apos;s CEO, grew up knowing it as part of the family.</p>
-              <p>A garage shows you both sides of a repair: the mechanic&apos;s skill, and the rider&apos;s wait. You push a broken-down bike to the nearest mechanic, wait around, and hope the bill matches what was wrong. One repair can take half a day.</p>
-              <p className="border-l-4 border-accent pl-5 font-black text-black">So we flipped it: instead of you going to the mechanic, the mechanic comes to you.</p>
+          </div>
+
+          <div className="grid border-b border-slate-300 lg:grid-cols-[0.72fr_1.28fr]">
+            <div className="border-b border-slate-300 py-10 lg:border-b-0 lg:border-r lg:py-14 lg:pr-12">
+              <h3 className="text-4xl font-black tracking-[-0.035em] text-slate-950 md:text-5xl">Our vision</h3>
             </div>
+            <div className="py-10 lg:py-14 lg:pl-14">
+              <div className="max-w-3xl space-y-6 text-base leading-8 text-slate-600 md:text-lg">
+                <p>To become a globally trusted and comprehensive repair and maintenance platform that serves the entire mobility and mechanical ecosystem.</p>
+                <p>We envision a future where every vehicle, every wheel, and every machine — from conventional automobiles to autonomous vehicles and advanced robotics — has access to seamless, intelligent, and reliable service solutions.</p>
+                <p>As technology evolves, FixWheel will evolve with it, bridging the gap between traditional mechanical expertise and the future of mobility, automation, and robotics.</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-[#151b24] px-6 py-10 text-white md:px-10 md:py-14 lg:flex lg:items-end lg:justify-between lg:gap-12">
+            <p className="max-w-4xl text-2xl font-black leading-tight tracking-[-0.025em] md:text-4xl">Our ambition is not limited to repairing vehicles. It is to keep an entire world of movement and technology running.</p>
+            <p className="mt-8 shrink-0 text-lg font-black text-accent lg:mt-0">FixWheel — We Keep You Moving.</p>
           </div>
         </div>
       </section>
@@ -151,21 +184,6 @@ export default function AboutClient() {
                 <span className="flex items-center gap-3 font-bold text-black"><CheckCircle2 className="h-4 w-4 shrink-0 text-accent" />{name}</span>
                 <span className="whitespace-nowrap font-mono text-sm font-black text-accent">{price}</span>
               </div>
-            ))}
-          </div>
-        </div></div>
-      </section>
-
-      <section id="vision" className="bg-white py-16 md:py-24">
-        <div className="container mx-auto px-4"><div className="mx-auto max-w-6xl">
-          <span className="text-xs font-bold uppercase tracking-widest text-accent">What guides us</span>
-          <h2 className={`${sectionHeading} mt-2`}>Vision, mission and values</h2>
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
-            {principles.map((item) => (
-              <article key={item.title} className="rounded-2xl border border-gray-100 border-t-4 border-t-accent bg-gray-50 p-7 md:p-8">
-                <h3 className="text-xl font-black uppercase tracking-tight text-black">{item.title}</h3>
-                <p className="mt-4 text-sm leading-relaxed text-gray-600 md:text-base">{item.desc}</p>
-              </article>
             ))}
           </div>
         </div></div>
