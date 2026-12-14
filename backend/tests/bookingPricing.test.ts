@@ -276,10 +276,15 @@ test('booking controller rejects a tampered quote before persistence', async () 
   });
 });
 
-test('booking controller persists the geocoded address coordinates', async () => {
+test('booking controller confirms first and updates geocoded coordinates in the background', async () => {
   let statusCode: number | undefined;
   let responseBody: unknown;
   let persistedData: Record<string, unknown> | undefined;
+  let coordinateUpdate: { latitude: number; longitude: number } | null = null;
+  let resolveCoordinateUpdate: (() => void) | undefined;
+  const coordinateUpdateDone = new Promise<void>((resolve) => {
+    resolveCoordinateUpdate = resolve;
+  });
   const bookingDelegate = db.booking as unknown as Record<string, unknown>;
   const originalFindUnique = bookingDelegate.findUnique;
   const originalCreate = bookingDelegate.create;
@@ -329,7 +334,12 @@ test('booking controller persists the geocoded address coordinates', async () =>
       req,
       res,
       async () => ({ latitude: 28.6139391, longitude: 77.2090212 }),
+      async (_bookingRef, address, city, geocode) => {
+        coordinateUpdate = await geocode(address, city);
+        resolveCoordinateUpdate?.();
+      },
     );
+    await coordinateUpdateDone;
   } finally {
     bookingDelegate.findUnique = originalFindUnique;
     bookingDelegate.create = originalCreate;
@@ -342,13 +352,14 @@ test('booking controller persists the geocoded address coordinates', async () =>
 
   assert.equal(statusCode, 201);
   assert.equal((responseBody as { success: boolean }).success, true);
-  assert.equal(persistedData?.addressLatitude, 28.6139391);
-  assert.equal(persistedData?.addressLongitude, 77.2090212);
+  assert.equal(persistedData?.addressLatitude, null);
+  assert.equal(persistedData?.addressLongitude, null);
+  assert.deepEqual(coordinateUpdate, { latitude: 28.6139391, longitude: 77.2090212 });
   assert.equal(persistedData?.cc, '0-249');
   assert.equal(persistedData?.bikeModel, 'Test Model (0 TO 249 CC)');
 });
 
-test('booking controller creates the row with null coordinates as the final fallback', async () => {
+test('booking controller does not wait for a slow geocoder before confirming', async () => {
   let statusCode: number | undefined;
   let responseBody: unknown;
   let persistedData: Record<string, unknown> | undefined;
@@ -397,7 +408,18 @@ test('booking controller creates the row with null coordinates as the final fall
   } as unknown as Response;
 
   try {
-    await createBookingWithGeocoder(req, res, async () => null);
+    const outcome = await Promise.race([
+      createBookingWithGeocoder(
+        req,
+        res,
+        async () => new Promise<never>(() => undefined),
+        async (_bookingRef, address, city, geocode) => {
+          await geocode(address, city);
+        },
+      ).then(() => 'confirmed'),
+      new Promise<'timeout'>((resolve) => setTimeout(() => resolve('timeout'), 250)),
+    ]);
+    assert.equal(outcome, 'confirmed');
   } finally {
     bookingDelegate.findUnique = originalFindUnique;
     bookingDelegate.create = originalCreate;

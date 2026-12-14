@@ -8,6 +8,13 @@ import type { BookingCcRange } from '../lib/bookingPricing';
 
 type GeocodeAddress = typeof geocodeAddress;
 
+type UpdateBookingCoordinates = (
+  bookingRef: string,
+  address: string,
+  city: string,
+  geocode: GeocodeAddress,
+) => Promise<void>;
+
 const CC_RANGE_LABELS: Record<BookingCcRange, string> = {
   '0-249': '0 TO 249 CC',
   '250-399': '250 TO 399 CC',
@@ -31,10 +38,36 @@ const generateBookingRef = (): string => {
   return `FW-${hex}`;
 };
 
+export const updateBookingCoordinates: UpdateBookingCoordinates = async (
+  bookingRef,
+  address,
+  city,
+  geocode,
+): Promise<void> => {
+  try {
+    const coordinates = await geocode(address, city);
+    if (!coordinates) return;
+
+    await db.booking.update({
+      where: { bookingRef },
+      data: {
+        addressLongitude: coordinates.longitude,
+        addressLatitude: coordinates.latitude,
+      },
+    });
+  } catch (error) {
+    console.warn(
+      '[Booking Geocoding] Coordinate lookup failed; booking remains saved without coordinates.',
+      error instanceof Error ? error.message : 'Unknown lookup error',
+    );
+  }
+};
+
 export const createBookingWithGeocoder = async (
   req: Request<{}, {}, BookingInput>,
   res: Response,
   geocode: GeocodeAddress,
+  updateCoordinates: UpdateBookingCoordinates = updateBookingCoordinates,
 ): Promise<void> => {
   try {
     const bookingData = req.body;
@@ -45,16 +78,7 @@ export const createBookingWithGeocoder = async (
       ccRange: bookingData.ccRange,
     });
     verifyQuotedPrice(bookingData.price, price);
-    let coordinates = null;
-    try {
-      coordinates = await geocode(bookingData.address, bookingData.city);
-    } catch (error) {
-      console.warn(
-        '[Booking Geocoding] Coordinate lookup failed; saving booking without coordinates.',
-        error instanceof Error ? error.message : 'Unknown lookup error',
-      );
-    }
-    
+
     // Ensure unique booking ref
     let bookingRef = generateBookingRef();
     let isUnique = false;
@@ -75,8 +99,8 @@ export const createBookingWithGeocoder = async (
         customerName: bookingData.customerName,
         phone: "+91" + bookingData.phone, // Prepend India country code as per requirements (exact 10 digits provided)
         address: bookingData.address,
-        addressLongitude: coordinates?.longitude ?? null,
-        addressLatitude: coordinates?.latitude ?? null,
+        addressLongitude: null,
+        addressLatitude: null,
         city: bookingData.city,
         bookingDate: bookingData.bookingDate,
         bikeType: bookingData.bikeType,
@@ -91,7 +115,27 @@ export const createBookingWithGeocoder = async (
       }
     });
 
-    // Send email notification (non-blocking — respond to user instantly)
+    res.status(201).json({
+      success: true,
+      bookingId: newBooking.bookingRef,
+      price,
+      message: "Booking confirmed"
+    });
+
+    // Address lookup and notifications must never delay customer confirmation.
+    void updateCoordinates(
+      newBooking.bookingRef,
+      bookingData.address,
+      bookingData.city,
+      geocode,
+    ).catch((error) => {
+      console.warn(
+        '[Booking Geocoding] Background coordinate update failed.',
+        error instanceof Error ? error.message : 'Unknown lookup error',
+      );
+    });
+
+    // Send email notification after responding (non-blocking).
     (async () => {
       try {
         console.log('[Booking Email] Attempting to send for:', newBooking.bookingRef);
@@ -116,13 +160,6 @@ export const createBookingWithGeocoder = async (
         console.error('[Booking Email] Failed:', emailError);
       }
     })();
-
-    res.status(201).json({
-      success: true,
-      bookingId: newBooking.bookingRef,
-      price,
-      message: "Booking confirmed"
-    });
 
   } catch (error) {
     if (error instanceof BookingPricingError) {

@@ -3,6 +3,16 @@ import { BookingFormData, BookingResponse, PartnerFormData, PartnerResponse, Que
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
 
+export const warmBookingApi = async (): Promise<void> => {
+  try {
+    // Wake both the Render service and its database connection before checkout
+    // submission. A health-only request leaves the first Prisma query cold.
+    await axios.get(new URL('/ping-db', API_URL).toString(), { timeout: 60_000 });
+  } catch {
+    // Warming is best-effort; submission still handles and reports real errors.
+  }
+};
+
 export const submitBooking = async (data: BookingFormData): Promise<BookingResponse> => {
   try {
     const response = await axios.post(`${API_URL}/bookings`, data);

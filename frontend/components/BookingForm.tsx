@@ -7,7 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useRouter } from 'next/navigation';
 import { Lock, AlertCircle, CheckCircle2, MapPin, Sunrise, Sun, Sunset, Clock, Check, ShieldCheck } from 'lucide-react';
-import { submitBooking } from '@/lib/api';
+import { submitBooking, warmBookingApi } from '@/lib/api';
 import { NON_ELECTRIC_SERVICES, ELECTRIC_SERVICES } from '@/lib/constants';
 import LoadingSpinner from './LoadingSpinner';
 import { PACKAGE_TYPES, PackageType } from '@/types';
@@ -120,6 +120,10 @@ const PERIOD_STYLES: Record<string, { bg: string, text: string, border: string, 
 };
 
 function BookingFormInner() {
+  useEffect(() => {
+    void warmBookingApi();
+  }, []);
+
   const searchParams = useSearchParams();
   const router = useRouter();
   
@@ -203,8 +207,6 @@ function BookingFormInner() {
     setErrorToast(null);
     const currentIncompleteFields = requiredFieldOrder.filter((field) => Boolean(fieldErrors[field]));
     setIncompleteFields(currentIncompleteFields);
-    const firstIncompleteField = currentIncompleteFields[0];
-    if (firstIncompleteField) scrollToField(firstIncompleteField);
   };
 
   useEffect(() => {
@@ -698,6 +700,31 @@ function BookingFormInner() {
               </div>
             </div>
           </div>
+
+          {showValidationSummary && incompleteFields.length > 0 && (
+            <div
+              className="rounded-xl border border-status-error/35 bg-status-error/[0.06] px-4 py-3"
+              role="alert"
+              aria-live="assertive"
+            >
+              <div className="flex items-start gap-3">
+                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-status-error" aria-hidden="true" />
+                <div className="min-w-0">
+                  <p className="font-bold text-gray-950">Booking details are incomplete</p>
+                  <p className="mt-1 text-sm leading-5 text-gray-600">
+                    Complete {incompleteFields.map((field) => FIELD_LABELS[field] || field).join(", ")} before confirming.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => scrollToField(incompleteFields[0])}
+                    className="mt-2 text-sm font-bold text-status-error underline decoration-status-error/40 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-status-error"
+                  >
+                    Go to first missing field
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
 
           <button 
             type="submit" 

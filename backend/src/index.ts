@@ -27,7 +27,7 @@ if (!PORT) {
 app.use(
   cors({
     origin: [
-      'http://localhost:3000',
+      /^http:\/\/localhost:\d+$/,
       'https://fixwheel-sooty.vercel.app',
       'https://fixwheel.app',
       'https://www.fixwheel.app'
